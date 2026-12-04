@@ -246,7 +246,7 @@ class VariableHandler(ABC, Generic[VariableT]):
 
 
 class ScalarVariableHandler(VariableHandler[ScalarVariable | IntVariable], Generic[VariableT]):
-    """Variable handler for LUME ScalarVariable, and the TorchScalarVariable type"""
+    """Variable handler for LUME ScalarVariable, and the IntVariable type"""
 
     ScalarType = int | float | np.floating | np.integer
 
@@ -537,9 +537,6 @@ if TORCH_AVAILABLE:
 
         def value_to_native(self, variable: TorchScalarVariable, value: TorchScalarType) -> float:
             return float(value)
-
-        def ca_pvspec(self, variable):
-            return {}  # No extra fields for us.
 
 
 class SimpleScalarHandler(VariableHandler[StrVariable | BoolVariable]):
