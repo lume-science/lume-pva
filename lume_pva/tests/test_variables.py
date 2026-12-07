@@ -714,7 +714,18 @@ def test_raise_packing_invalid_value(
             },
             id="int_no_extras",
         ),
-        pytest.param(TorchScalarVariable(name="x"), {}, id="tscalar_no_extras"),
+        pytest.param(
+            TorchScalarVariable(name="x"),
+            {
+                "unit": None,
+                "type": "float",
+                "lolim": 0,
+                "hilim": 0,
+                "lolo": 0,
+                "hihi": 0,
+            },
+            id="tscalar_no_extras",
+        ),
         pytest.param(
             TorchNDVariable(name="x", shape=(2, 3)),
             {"count": 6, "type": "float"},
